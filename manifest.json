@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "QuickNotes",
+  "version": "1.0.0",
+  "description": "Make notes on any webpage with a floating notepad",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "QuickNotes"
+  },
+  "commands": {
+    "toggle-notepad": {
+      "suggested_key": {
+        "default": "Ctrl+Q",
+        "mac": "Command+Q"
+      },
+      "description": "Toggle notepad on current page"
+    },
+    "spotlight-search": {
+      "suggested_key": {
+        "default": "Alt+Space",
+        "mac": "Alt+Space"
+      },
+      "description": "Open spotlight search"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickNotes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      min-height: 200px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+      color: #1d1d1f;
+      font-size: 13px;
+    }
+
+    .header {
+      padding: 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1d1d1f;
+      letter-spacing: -0.3px;
+    }
+
+    .header p {
+      font-size: 11px;
+      color: #86868b;
+      margin-top: 4px;
+    }
+
+    .notes-container {
+      padding: 12px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .url-section {
+      margin-bottom: 16px;
+    }
+
+    .url-header {
+      font-size: 11px;
+      font-weight: 600;
+      color: #86868b;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+
+    .note-item {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(0,0,0,0.06);
+      position: relative;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .note-text {
+      font-size: 12px;
+      line-height: 1.4;
+      color: #1d1d1f;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .note-time {
+      font-size: 10px;
+      color: #aeaeb2;
+      margin-top: 6px;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: #aeaeb2;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 16px;
+      line-height: 1;
+      transition: all 0.2s ease;
+    }
+
+    .delete-btn:hover {
+      background: rgba(255,59,48,0.1);
+      color: #ff3b30;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #86868b;
+    }
+
+    .empty-state-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state p {
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .shortcut-hint {
+      padding: 12px 16px;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.5);
+      border-radius: 0 0 12px 12px;
+      text-align: center;
+    }
+
+    .shortcut-hint code {
+      background: rgba(0,0,0,0.06);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>QuickNotes</h1>
+    <p>Notes saved per page</p>
+  </div>
+  <div class="notes-container" id="notesContainer">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-state-icon">📝</div>
+      <p>No notes yet.<br>Press <code>Ctrl+Q</code> on any page to add a note.</p>
+    </div>
+  </div>
+  <div class="shortcut-hint">
+    <code>Ctrl+Q</code> to toggle notepad
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
